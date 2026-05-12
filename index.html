@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gugla</title>
+    <link href="https://fonts.googleapis.com/css2?family=Product+Sans:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #121212;
+            --search-bg: #202124;
+            --text: #e8eaed;
+            --g-blue: #4285f4;
+            --g-red: #ea4335;
+            --g-yellow: #fbbc05;
+            --g-green: #34a853;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Product Sans', Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            height: 100vh;
+        }
+
+        /* ÜST NAVİGASYON */
+        nav {
+            width: 100%;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: flex-end;
+            gap: 20px;
+            font-size: 13px;
+        }
+
+        nav a { color: var(--text); text-decoration: none; opacity: 0.8; }
+        nav a:hover { text-decoration: underline; }
+
+        /* ANA İÇERİK */
+        .container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            max-width: 600px;
+            margin-top: -100px;
+        }
+
+        /* LOGO */
+        .logo {
+            font-size: 80px;
+            font-weight: 700;
+            margin-bottom: 30px;
+            letter-spacing: -3px;
+        }
+
+        .logo span:nth-child(1) { color: var(--g-blue); }
+        .logo span:nth-child(2) { color: var(--g-red); }
+        .logo span:nth-child(3) { color: var(--g-yellow); }
+        .logo span:nth-child(4) { color: var(--g-blue); }
+        .logo span:nth-child(5) { color: var(--g-green); }
+        .logo span:nth-child(6) { color: var(--g-red); }
+
+        /* ARAMA ÇUBUĞU */
+        .search-wrapper {
+            width: 100%;
+            position: relative;
+        }
+
+        .search-bar {
+            width: 100%;
+            background: var(--search-bg);
+            border: 1px solid transparent;
+            padding: 14px 25px 14px 50px;
+            border-radius: 30px;
+            color: white;
+            font-size: 16px;
+            outline: none;
+            transition: 0.3s;
+            box-shadow: 0 1px 6px rgba(0,0,0,0.3);
+        }
+
+        .search-bar:focus {
+            background: #303134;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #9aa0a6;
+        }
+
+        /* BUTONLAR */
+        .buttons {
+            margin-top: 30px;
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn {
+            background: #303134;
+            border: 1px solid transparent;
+            padding: 10px 20px;
+            border-radius: 4px;
+            color: var(--text);
+            font-size: 14px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn:hover {
+            border-color: #5f6368;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+        }
+
+        /* SONUÇ ALANI */
+        #results {
+            display: none;
+            width: 100%;
+            margin-top: 40px;
+            text-align: left;
+        }
+
+        .result-item { margin-bottom: 25px; }
+        .result-item a { color: #8ab4f8; font-size: 20px; text-decoration: none; }
+        .result-item a:hover { text-decoration: underline; }
+        .result-item p { font-size: 14px; color: #bdc1c6; margin-top: 5px; }
+
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="#">GuglaMail</a>
+        <a href="#">Görseller</a>
+        <div style="background: var(--g-blue); width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; cursor: pointer;">M</div>
+    </nav>
+
+    <div class="container">
+        <div class="logo">
+            <span>G</span><span>u</span><span>g</span><span>l</span><span>a</span><span>!</span>
+        </div>
+
+        <div class="search-wrapper">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="query" class="search-bar" placeholder="Gugla'da ara veya bir URL yaz" onkeydown="if(event.key === 'Enter') search()">
+        </div>
+
+        <div class="buttons">
+            <button class="btn" onclick="search()">Gugla'da Ara</button>
+            <button class="btn">Kendimi Şanslı Hissediyorum</button>
+        </div>
+
+        <!-- Sahte Arama Sonuçları -->
+        <div id="results">
+            <div class="result-item">
+                <a href="#">Gugla Hakkında Her Şey</a>
+                <p>Gugla, dünyanın en büyük sahte arama motorudur. 2026 yılında KK tarafından geliştirilmiştir.</p>
+            </div>
+            <div class="result-item">
+                <a href="#">Musa ve Zoktay: Ebedi Aşkın Hikayesi</a>
+                <p>Sistemler tarafından onaylanmış %1000000 uyumlu tek çift...</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function search() {
+            const q = document.getElementById('query').value;
+            if(!q) return;
+
+            // Logoyu küçültüp yukarı taşıma efekti verebiliriz
+            document.querySelector('.container').style.justifyContent = 'flex-start';
+            document.querySelector('.container').style.marginTop = '40px';
+            document.querySelector('.logo').style.fontSize = '40px';
+            document.querySelector('.buttons').style.display = 'none';
+            document.getElementById('results').style.display = 'block';
+            
+            // Eğer özel bir şey aratırsa (Musa vb.) buraya özel sonuçlar ekleyebiliriz
+        }
+    </script>
+</body>
+</html>
